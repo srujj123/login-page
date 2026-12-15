@@ -1,0 +1,127 @@
+/* Home page. Colors come from the variables defined on .login-page in LoginPage.css */
+
+.home-page {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Drifting background blobs */
+.home-blobs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.home-blob {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(80px);
+}
+.home-blob.one {
+  top: -140px;
+  left: -120px;
+  background: var(--accent);
+  opacity: 0.3;
+}
+.home-blob.two {
+  bottom: -160px;
+  right: -140px;
+  background: var(--success);
+  opacity: 0.18;
+}
+
+.home-content {
+  position: relative; /* sits above the blobs */
+  width: 100%;
+  max-width: 720px;
+  text-align: center;
+}
+
+.home-check {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 20px;
+}
+.home-check svg {
+  width: 100%;
+  height: 100%;
+  stroke: var(--success);
+}
+
+.home-content h1 {
+  font-size: 2rem;
+  margin: 0 0 8px;
+}
+
+.home-sub {
+  color: var(--muted);
+  margin: 0 0 36px;
+}
+
+/* Placeholder tiles */
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 36px;
+}
+.home-tile {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px 20px;
+  text-align: left;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  cursor: default;
+}
+
+/* Shimmering grey bars, like content that's loading */
+.home-skeleton {
+  height: 10px;
+  border-radius: 5px;
+  margin-bottom: 12px;
+  background: linear-gradient(
+    90deg,
+    var(--border) 25%,
+    color-mix(in srgb, var(--border) 40%, var(--card)) 50%,
+    var(--border) 75%
+  );
+  background-size: 200% 100%;
+  animation: home-shimmer 1.6s linear infinite;
+}
+.home-skeleton:first-child {
+  height: 14px;
+  background: color-mix(in srgb, var(--accent) 35%, var(--border));
+  animation: none;
+}
+.home-skeleton:last-child {
+  margin-bottom: 0;
+}
+.w60 { width: 60%; }
+.w75 { width: 75%; }
+.w90 { width: 90%; }
+
+@keyframes home-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-skeleton { animation: none; }
+}
+
+.home-logout {
+  padding: 10px 28px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: transparent;
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.home-logout:hover {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}

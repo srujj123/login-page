@@ -1,0 +1,348 @@
+.login-page {
+  /* Plum palette — light mode */
+  --bg: #f6f1f8;          /* pale lavender page */
+  --card: #ffffff;        /* white card */
+  --text: #2a1530;        /* near-black plum */
+  --muted: #6e5a75;       /* secondary text */
+  --border: #ddd0e3;      /* soft lilac borders */
+  --accent: #7b2d8e;      /* deep plum: button + links */
+  --accent-hover: #64217a;
+  --on-accent: #ffffff;   /* text on the button */
+  --error: #b42318;
+  --success: #15803d;
+  --warning: #b45309;
+  --radius: 10px;
+
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  text-align: left; /* don't inherit centering from #root / App.css */
+}
+
+@media (prefers-color-scheme: dark) {
+  .login-page {
+    /* Plum palette — dark mode */
+    --bg: #1a0f1f;          /* deep plum page */
+    --card: #26182c;        /* slightly lighter card */
+    --text: #f3e8f5;        /* soft white */
+    --muted: #b6a3bc;       /* secondary text */
+    --border: #3d2a45;
+    --accent: #c77dda;      /* bright orchid: button + links */
+    --accent-hover: #d89ae6;
+    --on-accent: #1a0f1f;   /* dark text on the light button */
+    --error: #f4978e;
+    --success: #6ee7a0;
+    --warning: #fbbf24;
+  }
+}
+
+.login-page *,
+.login-page *::before,
+.login-page *::after {
+  box-sizing: border-box;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 36px 32px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+.login-card h1 {
+  font-size: 1.5rem;
+  margin: 0 0 6px;
+}
+
+.login-sub {
+  color: var(--muted);
+  margin: 0 0 28px;
+  font-size: 0.95rem;
+}
+
+.login-field {
+  margin-bottom: 18px;
+}
+
+.login-field label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.login-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.login-input-wrap {
+  position: relative;
+}
+
+.login-field input {
+  width: 100%;
+  padding: 11px 14px;
+  font-size: 1rem;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.login-input-wrap input {
+  padding-right: 64px; /* room for the Show button */
+}
+
+.login-field input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.login-field input[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.login-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: 0;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px;
+}
+
+.login-toggle:hover {
+  color: var(--text);
+}
+
+.login-error {
+  color: var(--error);
+  font-size: 0.8rem;
+  margin-top: 6px;
+  min-height: 1em;
+}
+
+.login-page a {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+.login-page a:hover {
+  text-decoration: underline;
+}
+
+.login-remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  margin-bottom: 22px;
+}
+
+.login-remember input {
+  accent-color: var(--accent); /* plum checkbox instead of browser grey */
+  width: 16px;
+  height: 16px;
+}
+
+.login-submit {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--on-accent);
+  background: var(--accent);
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.15s;
+}
+
+.login-submit:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.login-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.login-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid color-mix(in srgb, var(--on-accent) 35%, transparent);
+  border-top-color: var(--on-accent);
+  border-radius: 50%;
+  animation: login-spin 0.7s linear infinite;
+}
+
+@keyframes login-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.login-alert {
+  /* shown and hidden by FormAlert's animation */
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  margin-bottom: 18px;
+  background: color-mix(in srgb, var(--error) 12%, transparent);
+  color: var(--error);
+}
+
+.login-alert.show {
+  display: block;
+}
+
+.login-alert.success {
+  background: color-mix(in srgb, var(--success) 14%, transparent);
+  color: var(--success);
+}
+
+/* ---- Sign-up page extras ---- */
+
+.strength {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 8px; /* padding, not margin, so the open/close animation stays smooth */
+  --level: var(--error);
+}
+.strength[data-score='2'] { --level: var(--warning); }
+.strength[data-score='3'],
+.strength[data-score='4'] { --level: var(--success); }
+
+.strength-bars {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+.strength-bars > span {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border);
+  overflow: hidden;
+}
+.strength-fill {
+  display: block;
+  height: 100%;
+  background: var(--level);
+  transform-origin: left center; /* bars fill from left to right */
+  transition: background 0.2s;
+}
+.strength-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--level);
+  min-width: 56px;
+  text-align: right;
+}
+
+.login-remember.terms {
+  align-items: flex-start;
+  margin-bottom: 4px;
+}
+.login-remember.terms input {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+.login-remember.terms a {
+  font-size: inherit;
+}
+.terms-error {
+  margin: 0 0 18px;
+}
+
+.login-footer {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ---- Forgot password page ---- */
+
+.forgot-sent {
+  text-align: center;
+}
+.forgot-sent p {
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+.forgot-sent strong {
+  color: var(--accent);
+  overflow-wrap: anywhere; /* only splits an address that's too long for a whole line */
+}
+.forgot-icon {
+  width: 72px;
+  height: 72px;
+  margin: 4px auto 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.forgot-icon svg {
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.forgot-hint {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.forgot-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  color: var(--muted);
+}
+.forgot-link-btn {
+  background: none;
+  border: 0;
+  padding: 4px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+.forgot-link-btn:hover {
+  text-decoration: underline;
+}
+.forgot-resent {
+  color: var(--success);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
